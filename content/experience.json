@@ -9,19 +9,31 @@
       "type": "Full-time",
       "workMode": "Hybrid",
       "description": [
-        "Currently working on cutting-edge AI and data analytics platforms, developing full-stack solutions for IBM's watsonx.ai and Cloud Pak for Data products.",
-        "Utilizing advanced JavaScript, Node.js, and modern web technologies to build scalable enterprise applications.",
-        "Contributing to IBM's AI-powered data science and machine learning platform used by organizations worldwide.",
-        "Collaborating with cross-functional teams to deliver innovative features and enhancements for cloud-based analytics solutions."
+        "Led design and implementation of a Multi-Vector Index architecture for an enterprise AI platform, enabling multi-embedding RAG workflows and improving retrieval relevance by 30% while increasing stability via vector index guardrails.",
+        "Built an end-to-end AI response evaluation system using watsonx.data, integrating truthfulness, reliability, and cost-performance metrics via APIs, persistence schemas, and UI integrations to enable data-driven optimization of AI outputs.",
+        "Integrated Langflow into a Kubernetes-based AI platform by redesigning containerization and CI/CD workflows with optimized multi-stage Docker images, hardened health checks, and automated deployments, improving release reliability and reducing deployment overhead by 40%.",
+        "Optimized AI inference by improving SSE and chunked streaming across frontend and backend systems, enabling incremental response rendering that reduced perceived latency by 35% and resolved streaming reliability issues.",
+        "Designed and implemented a centralized MCP Gateway for all MCP servers, unifying authentication, authorization, and logging into a single entry point, reducing integration complexity by 30% and improving observability and governance."
       ],
       "technologies": [
-        "JavaScript",
-        "Node.js",
+        "TypeScript",
+        "Model Context Protocol (MCP)",
+        "Fastify",
+        "React",
+        "Agents",
+        "Docker",
+        "Redis",
+        "RabbitMQ",
+        "IBM Cloud",
+        "Kubernetes",
         "watsonx.ai",
         "Cloud Pak for Data",
         "AI/ML",
         "Cloud Technologies",
-        "Enterprise Software"
+        "Enterprise Software",
+        "Node.js",
+        "JavaScript",
+        "Express"
       ],
       "achievements": [
         "Promoted to Developer II role",
@@ -38,17 +50,23 @@
       "type": "Full-time",
       "workMode": "Remote",
       "description": [
-        "Developed and maintained digital experience platforms for IBM's customer-facing applications.",
-        "Worked on enhancing user interfaces and optimizing application performance for better customer engagement.",
-        "Collaborated with UX/UI designers and product managers to implement user-centric features and improvements.",
-        "Contributed to IBM's digital transformation initiatives through innovative web development solutions."
+        "Developed Angular/TypeScript features for payments and travel platforms, optimizing critical customer journeys and reducing task completion times by 20% through improved workflow design and usability.",
+        "Improved performance and responsiveness of accounts and transactions micro-apps by optimizing UI behavior, enhancing mobile responsiveness, and strengthening Jest-based test coverage, while improving CI/CD reliability via Bitbucket and Jenkins, reducing page load times by 50%.",
+        "Architected a scalable frontend component system that improved rendering performance and standardized WCAG-compliant accessibility through ARIA, keyboard navigation, and semantic HTML.",
+        "Collaborated with leadership, product owners, and cross-functional Agile teams to translate business requirements into scalable technical solutions, improving delivery alignment and reducing downstream rework and ambiguity.",
+        "Owned production support for core banking services, resolving high-severity incidents, remediating critical vulnerabilities, and improving accessibility to enhance platform reliability and compliance."
       ],
       "technologies": [
         "Angular",
-        "TypeScript",
-        "Bootstrap",
-        "Digital Experience Platforms",
-        "Web Development"
+        "Tailwind CSS",
+        "OpenShift",
+        "Jenkins",
+        "Bitbucket",
+        "Jira",
+        "Spring Boot",
+        "Jest",
+        "Artificial Intelligence (AI)",
+        "TypeScript"
       ],
       "achievements": [
         "Enhanced digital customer experience",
@@ -64,13 +82,7 @@
       "duration": "June 2023 - June 2024",
       "type": "Full-time",
       "workMode": "Remote",
-      "description": [
-        "Designed and implemented new features for a dynamic front-end application's payments and travel options pages using Angular, TypeScript, and Bootstrap CSS, enhancing user experience and functionality.",
-        "Optimized and updated front-end accounts and transactions micro-apps for mobile responsiveness and design, leveraging Angular and TypeScript. Enhanced testing with Jest and deployed updates via CI/CD pipelines using Bitbucket and Jenkins, consistently exceeding code quality standards.",
-        "Enhanced application performance and accessibility by optimizing components and services.",
-        "Proactively resolved high-priority defects to ensure seamless user experience and adherence to project timelines.",
-        "Collaborated with product owners, stakeholders, and cross-functional teams in Agile environments to translate complex requirements into actionable technical solutions, ensuring alignment and successful outcomes."
-      ],
+      "description": [],
       "technologies": [
         "Angular",
         "Bootstrap",
@@ -89,6 +101,43 @@
       ]
     },
     {
+      "id": "tmu-developer",
+      "position": "Full Stack Developer - Research Assistant",
+      "company": "Toronto Metropolitan University",
+      "location": "Toronto, Ontario, Canada",
+      "duration": "January 2022 - June 2023",
+      "type": "Contract Part-time",
+      "workMode": "Remote",
+      "description": [
+        "Created a React, TypeScript, and Electron control application for a custom 6-DOF MRI-compatible robotic phantom, automating Arduino-driven motion sequencing and supporting sub-millimeter motion validation while reducing manual testing effort by 40%.",
+        "Designed and implemented a scalable full-stack medical imaging platform using React, Node.js, Redis, and AWS, integrating AI-driven DICOM processing pipelines that automated fetal MRI segmentation, motion correction, and anatomical classification, standardizing clinical evaluation workflows, and reducing dependence on specialized radiology expertise.",
+        "Engineered a scalable cloud-based surgical assessment platform using Nuxt, Spring Boot, and AWS (S3, DynamoDB, API Gateway, EC2), architecting media processing and storage workflows that improved upload performance by 25% and supported growth in clinical assessment volume.",
+        "Launched a Google Chrome extension that creates an advanced Google event and provides additional in-meeting features. This extension was made using HTML, CSS, JS and Bulma."
+      ],
+      "technologies": [
+        "TypeScript",
+        "AWS",
+        "Tailwind CSS",
+        "MySQL",
+        "Bulma",
+        "Java",
+        "Spring Boot",
+        "Redis",
+        "JWT",
+        "Passport.js",
+        "Nuxt",
+        "React",
+        "Electron",
+        "Terraform"
+      ],
+      "achievements": [
+        "Built cross-platform MRI control interface",
+        "Created DICOM file evaluation platform",
+        "Developed surgical grading system",
+        "Launched Chrome extension for meeting enhancement"
+      ]
+    },
+    {
       "id": "floatt-developer",
       "position": "Full Stack Developer",
       "company": "Floatt",
@@ -103,14 +152,14 @@
         "Utilized project management tools like Jira to prioritize tasks, coordinate with the team, and ensure timely dashboard deployment."
       ],
       "technologies": [
+        "TypeScript",
         "Redis",
         "Tailwind CSS",
+        "Terraform",
         "Passport.js",
-        "TypeScript",
         "OAuth",
         "Express.js",
         "React",
-        "Terraform",
         "Jira"
       ],
       "achievements": [
@@ -118,43 +167,6 @@
         "Streamlined data access with middleware",
         "Maintained high client satisfaction",
         "Ensured timely project delivery"
-      ]
-    },
-    {
-      "id": "tmu-developer",
-      "position": "Full Stack Developer - Research Assistant",
-      "company": "Toronto Metropolitan University",
-      "location": "Toronto, Ontario, Canada",
-      "duration": "January 2022 - May 2023",
-      "type": "Contract Part-time",
-      "workMode": "Remote",
-      "description": [
-        "Developed a cross-platform user interface with Electron, React, TypeScript, NextUI, and Tailwind to control an advanced Arduino system for MRI sequence development and testing.",
-        "Created a web platform for clinicians to upload OB-GYN-related DICOM files for advanced evaluation by custom machine learning models, integrating React, NextUI, TypeScript, and Tailwind on the client side, and Node.js, Express, Redis, and Passport on the server side. Leveraged AWS RDS for MySQL, ElastiCache, and EC2 for infrastructure.",
-        "Developed a web platform enabling clinicians to upload surgeries for grading by surgeons and professors, using Nuxt, TypeScript, Buefy, and Ky for the client side, and Java, Spring Boot, and JWT for the server side. Leveraged AWS services, including DynamoDB, API Gateway, S3, and EC2, to create a scalable and reliable cloud infrastructure.",
-        "Launched a Google Chrome extension that creates an advanced Google event and provides additional in-meeting features. This extension was made using HTML, CSS, JS and Bulma."
-      ],
-      "technologies": [
-        "Java",
-        "AWS",
-        "Spring Boot",
-        "Bulma",
-        "MySQL",
-        "Redis",
-        "Tailwind CSS",
-        "JWT",
-        "Passport.js",
-        "TypeScript",
-        "Nuxt",
-        "React",
-        "Electron",
-        "Terraform"
-      ],
-      "achievements": [
-        "Built cross-platform MRI control interface",
-        "Created DICOM file evaluation platform",
-        "Developed surgical grading system",
-        "Launched Chrome extension for meeting enhancement"
       ]
     },
     {

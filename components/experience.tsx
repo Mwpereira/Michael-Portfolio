@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MapPin, Calendar, Building, ExternalLink } from 'lucide-react';
+import { MapPin, Calendar, Building, ExternalLink, TrendingUp } from 'lucide-react';
 import experienceData from '@/content/experience.json';
 
 export function Experience() {
@@ -47,30 +47,29 @@ export function Experience() {
           {/* Timeline line */}
           <div className="absolute left-8 top-0 bottom-0 w-px bg-primary-500/20 dark:bg-primary-500/10 hidden md:block" />
 
-          <div className="space-y-8">
+          <div className="space-y-0">
             {experiences.map((experience, index) => {
-              const isChainedIBM =
+              const nextExp = experiences[index + 1];
+              const isPromotionFrom =
                 experience.company === 'IBM' &&
-                experiences[index + 1]?.company === 'IBM' &&
+                nextExp?.company === 'IBM' &&
                 experience.type === 'Full-time' &&
-                (experiences[index + 1]?.type === 'Full-time' ||
-                  experiences[index + 1]?.type === 'Software Developer');
+                nextExp?.type === 'Full-time';
 
               return (
+                <div key={experience.id}>
                 <motion.div
-                  key={experience.id}
                   initial={{ opacity: 0, x: -50 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="relative"
+                  className="relative pb-8"
                 >
                   {/* Timeline dot */}
                   <div className="absolute left-[26px] top-8 w-3 h-3 bg-primary-500 rounded-full border-[3px] border-[#fafafa] dark:border-[#0d0d0d] hidden md:block" />
 
-                  {isChainedIBM && (
-                    <div className="absolute left-8 top-12 bottom-[-2rem] w-px bg-primary-500/40 hidden md:block" />
-                  )}
+                  {/* Vertical connector line down to next card */}
+                  <div className="absolute left-8 top-12 bottom-0 w-px bg-primary-500/20 dark:bg-primary-500/10 hidden md:block" />
 
                   <div className="md:ml-20 glass-card p-6 card-hover">
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-4">
@@ -129,6 +128,25 @@ export function Experience() {
                     </div>
                   </div>
                 </motion.div>
+
+                {/* Promotion connector */}
+                {isPromotionFrom && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.4 }}
+                    viewport={{ once: true }}
+                    className="relative flex items-center md:ml-20 -mt-2 mb-6 z-10"
+                  >
+                    {/* Left line */}
+                    <div className="hidden md:block absolute left-[-2.5rem] top-1/2 w-8 h-px bg-primary-500/40" />
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/30 text-primary-600 dark:text-primary-400 text-xs font-semibold shadow-sm">
+                      <TrendingUp className="h-3.5 w-3.5" />
+                      <span>Promoted</span>
+                    </div>
+                  </motion.div>
+                )}
+                </div>
               );
             })}
           </div>
@@ -146,7 +164,7 @@ export function Experience() {
             Want to know more about my professional experience?
           </p>
           <a
-            href="/resume.pdf"
+            href="/Michael_Pereira_-_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-medium transition-all duration-200 transform hover:scale-[1.02] shadow-lg shadow-primary-600/20"

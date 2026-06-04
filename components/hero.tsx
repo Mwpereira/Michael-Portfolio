@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, Link, Mail, MapPin } from 'lucide-react';
+import { Link, Mail, MapPin } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import personalData from '@/content/personal.json';
 
@@ -83,7 +83,7 @@ export function Hero() {
               Get In Touch
             </a>
             <a
-              href="/resume.pdf"
+              href="/Michael_Pereira_-_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="group px-8 py-4 glass-card text-neutral-700 dark:text-neutral-200 rounded-xl font-semibold hover:bg-black/[0.02] dark:hover:bg-white/[0.04] transition-all duration-200 transform hover:scale-[1.02] flex items-center space-x-2"

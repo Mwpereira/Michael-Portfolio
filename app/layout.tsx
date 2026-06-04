@@ -13,7 +13,7 @@ const poppins = Poppins({
 
 const title = 'Michael Pereira | Full-Stack Software Developer in Toronto';
 const description =
-  'Michael Pereira is a Full-Stack Software Developer at IBM based in Toronto, Canada. Specializing in React, Angular, TypeScript, Node.js, Java, and AWS cloud architecture with 3+ years of professional experience.';
+  'Michael Pereira is a Full-Stack Software Developer at IBM based in Toronto, Canada. Specializing in React, TypeScript, Node.js, Java, and AWS cloud architecture with 3+ years of professional experience.';
 const keywords = [
   'Michael Pereira',
   'mwpereira',

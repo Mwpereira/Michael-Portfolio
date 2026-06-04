@@ -1,8 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import * as SimpleIcons from 'react-icons/si';
-import { Brain, Code, Database, Sparkles, Zap, Bot } from 'lucide-react';
+import { Brain, Code, Sparkles, Zap, Bot, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import technologiesData from '@/content/technologies.json';
@@ -10,6 +10,17 @@ import technologiesData from '@/content/technologies.json';
 export function Technologies() {
   const { categories } = technologiesData;
   const [imageErrors, setImageErrors] = useState<Set<string>>(new Set());
+  const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
+
+  const ITEMS_PER_PAGE = 6; // 2 columns × 3 rows
+
+  const toggleExpand = (categoryName: string) => {
+    setExpandedCards(prev => {
+      const next = new Set(prev);
+      next.has(categoryName) ? next.delete(categoryName) : next.add(categoryName);
+      return next;
+    });
+  };
 
   const handleImageError = (techName: string) => {
     setImageErrors(prev => new Set(prev).add(techName));
@@ -32,25 +43,23 @@ export function Technologies() {
         return Code;
       case 'msty':
         return Sparkles;
+      case 'playwright':
+        return Zap;
       default:
         return SimpleIcons.SiReact;
     }
   };
 
-  const getCustomColor = (techName: string, originalColor: string) => {
-    switch (techName.toLowerCase()) {
-      case 'langflow':
-        return '#632CA6';
-      case 'anthropic':
-      case 'claude':
-        return '#D4731F';
-      case 'lm studio':
-        return '#FF6B6B';
-      case 'msty':
-        return '#0072C6';
-      default:
-        return originalColor;
-    }
+  const getCategoryLabel = (categoryName: string) => {
+    const labels: Record<string, string> = {
+      aiTools: 'AI Tools',
+      web: 'Web',
+      programming: 'Programming',
+      databases: 'Databases',
+      tools: 'Tools',
+      testing: 'Testing',
+    };
+    return labels[categoryName] ?? categoryName;
   };
 
   return (
@@ -72,9 +81,17 @@ export function Technologies() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
           {Object.entries(categories).map(
-            ([categoryName, techs], categoryIndex) => (
+            ([categoryName, techs], categoryIndex) => {
+              const isExpanded = expandedCards.has(categoryName);
+              const hasMore = techs.length > ITEMS_PER_PAGE;
+              const visibleTechs = hasMore && !isExpanded
+                ? techs.slice(0, ITEMS_PER_PAGE)
+                : techs;
+              const hiddenCount = techs.length - ITEMS_PER_PAGE;
+
+              return (
               <motion.div
                 key={categoryName}
                 initial={{ opacity: 0, y: 20 }}
@@ -84,12 +101,12 @@ export function Technologies() {
                 className="glass-card p-6 card-hover"
               >
                 <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-5 capitalize">
-                  {categoryName === 'aiTools' ? 'AI Tools' : categoryName}
+                  {getCategoryLabel(categoryName)}
                 </h3>
-                <div className="space-y-2.5">
-                  {techs.map((tech, techIndex) => {
+                <div className="grid grid-cols-2 gap-2">
+                  {visibleTechs.map((tech, techIndex) => {
                     const IconComponent = getIcon(tech.icon, tech.name);
-                    const iconColor = getCustomColor(tech.name, tech.color);
+                    const iconColor = tech.color;
                     const hasLogo =
                       (tech as any).logo && !imageErrors.has(tech.name);
 
@@ -103,35 +120,60 @@ export function Technologies() {
                           delay: categoryIndex * 0.1 + techIndex * 0.05,
                         }}
                         viewport={{ once: true }}
-                        className="flex items-center space-x-3 p-2.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/[0.03] dark:border-white/[0.04] hover:border-primary-500/20 dark:hover:border-primary-500/20 transition-all duration-200 group"
+                        className="flex items-center space-x-2 p-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/[0.03] dark:border-white/[0.04] hover:border-primary-500/20 dark:hover:border-primary-500/20 transition-all duration-200 group"
                       >
-                        <div className="p-2 rounded-lg bg-white dark:bg-white/[0.05] shadow-sm group-hover:shadow-md transition-shadow duration-200">
+                        <div className="p-1.5 rounded-lg bg-white dark:bg-white/[0.05] shadow-sm group-hover:shadow-md transition-shadow duration-200 shrink-0">
                           {hasLogo ? (
                             <Image
                               src={`/${(tech as any).logo}`}
                               alt={`${tech.name} logo`}
-                              width={20}
-                              height={20}
-                              className="w-5 h-5 object-contain"
+                              width={16}
+                              height={16}
+                              className="w-4 h-4 object-contain"
                               unoptimized
                               onError={() => handleImageError(tech.name)}
                             />
                           ) : (
                             <IconComponent
-                              className="w-5 h-5 transition-colors duration-200"
+                              className="w-4 h-4 transition-colors duration-200"
                               style={{ color: iconColor }}
                             />
                           )}
                         </div>
-                        <span className="font-medium text-neutral-800 dark:text-neutral-200 text-sm">
+                        <span className="font-medium text-neutral-800 dark:text-neutral-200 text-xs leading-tight truncate">
                           {tech.name}
                         </span>
                       </motion.div>
                     );
                   })}
                 </div>
+
+                {hasMore && (
+                  <button
+                    onClick={() => toggleExpand(categoryName)}
+                    className="mt-3 w-full flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={isExpanded ? 'less' : 'more'}
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 4 }}
+                        transition={{ duration: 0.15 }}
+                      >
+                        {isExpanded ? 'Show less' : `+${hiddenCount} more`}
+                      </motion.span>
+                    </AnimatePresence>
+                    <motion.div
+                      animate={{ rotate: isExpanded ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </motion.div>
+                  </button>
+                )}
               </motion.div>
-            )
+            )}
           )}
         </div>
 
@@ -148,18 +190,20 @@ export function Technologies() {
           </h3>
           <div className="flex flex-wrap justify-center gap-2.5">
             {[
-              'REST APIs',
-              'GraphQL',
               'Microservices',
+              'Serverless',
               'CI/CD',
+              'Infrastructure as Code',
+              'Cloud Architecture',
+              'API Design',
+              'Database Design',
               'Test-Driven Development',
+              'E2E Testing',
               'Agile/Scrum',
               'DevOps',
-              'Cloud Architecture',
-              'Database Design',
-              'API Design',
-              'Mobile Development',
-              'E2E Testing',
+              'Containerization',
+              'AI Agent Workflows',
+              'Prompt Engineering',
               'Performance Optimization',
               'Security Best Practices',
             ].map((skill, index) => (
