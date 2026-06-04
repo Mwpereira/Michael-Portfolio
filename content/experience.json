@@ -9,11 +9,11 @@
       "type": "Full-time",
       "workMode": "Hybrid",
       "description": [
-        "Led design and implementation of a Multi-Vector Index architecture for an enterprise AI platform, enabling multi-embedding RAG workflows and improving retrieval relevance by 30% while increasing stability via vector index guardrails.",
-        "Built an end-to-end AI response evaluation system using watsonx.data, integrating truthfulness, reliability, and cost-performance metrics via APIs, persistence schemas, and UI integrations to enable data-driven optimization of AI outputs.",
-        "Integrated Langflow into a Kubernetes-based AI platform by redesigning containerization and CI/CD workflows with optimized multi-stage Docker images, hardened health checks, and automated deployments, improving release reliability and reducing deployment overhead by 40%.",
         "Optimized AI inference by improving SSE and chunked streaming across frontend and backend systems, enabling incremental response rendering that reduced perceived latency by 35% and resolved streaming reliability issues.",
-        "Designed and implemented a centralized MCP Gateway for all MCP servers, unifying authentication, authorization, and logging into a single entry point, reducing integration complexity by 30% and improving observability and governance."
+        "Designed and implemented a centralized MCP Gateway for all MCP servers, unifying authentication, authorization, and logging into a single entry point, reducing integration complexity by 30% and improving observability and governance.",
+        "Integrated Langflow into a Kubernetes-based AI platform by redesigning containerization and CI/CD workflows with optimized multi-stage Docker images, hardened health checks, and automated deployments, improving release reliability and reducing deployment overhead by 40%.",
+        "Led design and implementation of a Multi-Vector Index architecture for an enterprise AI platform, enabling multi-embedding RAG workflows and improving retrieval relevance by 30% while increasing stability via vector index guardrails.",
+        "Built an end-to-end AI response evaluation system using watsonx.data, integrating truthfulness, reliability, and cost-performance metrics via APIs, persistence schemas, and UI integrations to enable data-driven optimization of AI outputs."
       ],
       "technologies": [
         "TypeScript",
