@@ -1,6 +1,13 @@
 {
   "publications": [
     {
+      "id": "endoai-2026",
+      "title": "Multiple instance learning for endometrial cancer diagnosis: optimization on weakly annotated whole-slide images and web visualization",
+      "publisher": "Elsevier",
+      "date": "17 Jul 2026",
+      "link": "https://www.sciencedirect.com/science/article/pii/S1746809426015417"
+    },
+    {
       "id": "fetas-2025",
       "title": "Fetal Assessment Suite (FetAS): a web-based platform for automatic fetal MRI analysis using AI",
       "publisher": "Springer Nature",
