@@ -1,6 +1,15 @@
 {
   "certifications": [
     {
+      "id": "microsoft-azure-fundamentals",
+      "title": "Microsoft Certified: Azure Fundamentals",
+      "issuer": "Microsoft",
+      "credentialId": "313342DA61FA9EF7",
+      "issueDate": "November 2026",
+      "category": "Azure",
+      "link": "https://learn.microsoft.com/api/credentials/share/en-us/MichaelPereira/313342DA61FA9EF7?sharingId=A9F7D8AE95784949"
+    },
+    {
       "id": "aws-cloud-practitioner",
       "title": "AWS Cloud Practitioner",
       "issuer": "AWS",

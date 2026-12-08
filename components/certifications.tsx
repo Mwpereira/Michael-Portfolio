@@ -25,6 +25,8 @@ export function Certifications() {
   const getCategoryColor = (category: string) => {
     const colors: Record<string, string> = {
       AWS: 'bg-orange-500/[0.08] text-orange-700 dark:bg-orange-500/[0.12] dark:text-orange-300',
+      Azure:
+        'bg-sky-500/[0.08] text-sky-700 dark:bg-sky-500/[0.12] dark:text-sky-300',
       Angular:
         'bg-red-500/[0.08] text-red-700 dark:bg-red-500/[0.12] dark:text-red-300',
       DevOps:
